@@ -1,0 +1,112 @@
+# Cloud Observability Platform on AWS - Docker Compose
+# Services will be added step-by-step according to the project roadmap:
+# - website & nginx (App & Reverse Proxy)
+# - prometheus & node-exporter (Phase 2: Metrics Monitoring)
+# - loki & alloy (Phase 3: Centralized Logging)
+# - grafana (Phase 5: Dashboards & Alerting)
+
+services:
+  # Nginx web server for our static website
+  nginx:
+    # Build Docker image using our custom Dockerfile
+    build:
+      context: .
+      dockerfile: nginx/Dockerfile
+
+    # Map Mac port 8080 to container port 80
+    ports:
+      - "8080:80"
+
+    # Restart container automatically if it stops unexpectedly
+    restart: unless-stopped
+  # Prometheus metrics monitoring service
+
+
+  prometheus:
+    # Use the official Prometheus image
+    image: prom/prometheus:latest
+
+    # Map Mac port 9090 to container port 9090
+    ports:
+      - "9090:9090"
+
+    # Mount our Prometheus configuration into the container
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+
+    # Restart automatically if the container stops
+    restart: unless-stopped
+
+  # Node Exporter collects system-level metrics
+  node-exporter:
+    # Use the official Node Exporter image
+    image: prom/node-exporter:latest
+
+    # Expose Node Exporter metrics on port 9100
+    ports:
+      - "9100:9100"
+
+    # Restart automatically if the container stops
+    restart: unless-stopped
+
+  # Loki log storage service
+  loki:
+    # Official Grafana Loki image
+    image: grafana/loki:latest
+
+    # Load our Loki configuration
+    command: -config.file=/etc/loki/loki-config.yml
+
+    # Expose Loki API
+    ports:
+      - "3100:3100"
+
+    # Mount Loki configuration
+    volumes:
+      - ./loki/loki-config.yml:/etc/loki/loki-config.yml:ro
+
+    # Restart automatically
+    restart: unless-stopped
+    # Grafana Alloy log collector
+  alloy:
+    # Official Grafana Alloy image
+    image: grafana/alloy:latest
+
+    # Start Alloy using our configuration file
+    command:
+      - run
+      - --server.http.listen-addr=0.0.0.0:12345
+      - /etc/alloy/config.alloy
+
+    # Expose Alloy's web interface
+    ports:
+      - "12345:12345"
+
+    # Mount Alloy configuration as read-only
+    volumes:
+      - ./alloy/config.alloy:/etc/alloy/config.alloy:ro
+      - ./logs:/var/log/app:ro
+
+    # Restart automatically
+    restart: unless-stopped
+
+  # Grafana dashboard and visualization platform
+  grafana:
+    # Use the official Grafana image
+    image: grafana/grafana:latest
+
+    # Access Grafana through localhost:3000
+    ports:
+      - "3000:3000"
+
+    # Keep Grafana data even when the container restarts
+    volumes:
+      - grafana-data:/var/lib/grafana
+
+    # Restart automatically if the container stops
+    restart: unless-stopped
+
+# Define persistent Docker volumes
+volumes:
+  grafana-data:
+

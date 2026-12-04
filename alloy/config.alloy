@@ -1,0 +1,22 @@
+// Discover log files inside the container
+local.file_match "system_logs" {
+  path_targets = [
+    {
+      __path__ = "/var/log/app/*.log",
+      job      = "system",
+    },
+  ]
+}
+
+// Read discovered log files
+loki.source.file "system_logs" {
+  targets    = local.file_match.system_logs.targets
+  forward_to = [loki.write.local_loki.receiver]
+}
+
+// Send collected logs to Loki
+loki.write "local_loki" {
+  endpoint {
+    url = "http://loki:3100/loki/api/v1/push"
+  }
+}

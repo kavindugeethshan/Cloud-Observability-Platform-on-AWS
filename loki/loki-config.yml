@@ -1,0 +1,44 @@
+# Loki server configuration
+auth_enabled: false
+
+# Loki network settings
+server:
+  http_listen_port: 3100
+  grpc_listen_port: 9096
+
+# Where Loki stores log data
+common:
+  path_prefix: /loki
+  replication_factor: 1
+
+  # Single-node storage configuration
+  ring:
+    kvstore:
+      store: inmemory
+
+  # Local filesystem storage
+  storage:
+    filesystem:
+      chunks_directory: /loki/chunks
+      rules_directory: /loki/rules
+
+# Configure log storage
+schema_config:
+  configs:
+    - from: "2024-01-01"
+      store: tsdb
+      object_store: filesystem
+      schema: v13
+      index:
+        prefix: index_
+        period: 24h
+
+# Configure TSDB index storage
+storage_config:
+  tsdb_shipper:
+    active_index_directory: /loki/tsdb-index
+    cache_location: /loki/tsdb-cache
+
+# Disable analytics reporting
+analytics:
+  reporting_enabled: false

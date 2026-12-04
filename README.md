@@ -86,6 +86,22 @@ flowchart TD
 
 ---
 
+## Project Structure
+
+```text
+cloud-observability/
+├── website/
+├── nginx/
+├── prometheus/
+├── loki/
+├── alloy/
+├── grafana/
+├── docker-compose.yml
+└── README.md
+```
+
+---
+
 ## Progress Tracker
 
 **Overall Progress:** `0 / 8 Phases Completed`

@@ -1,0 +1,27 @@
+<svg width="180" height="180" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="180" height="180" rx="36" fill="#0C0A08" />
+  <rect x="3" y="3" width="174" height="174" rx="33" stroke="#FF9900" stroke-opacity="0.35" stroke-width="4" />
+  <text
+    x="90"
+    y="92"
+    text-anchor="middle"
+    fill="#FBF7F2"
+    font-family="Arial, Helvetica, sans-serif"
+    font-size="76"
+    font-weight="800"
+    letter-spacing="-2"
+  >aws</text>
+  <path
+    d="M28 110C66 134 114 134 144 111"
+    stroke="#FF9900"
+    stroke-width="10"
+    stroke-linecap="round"
+  />
+  <path
+    d="M133 103L150 107L144 123"
+    stroke="#FF9900"
+    stroke-width="9"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>
