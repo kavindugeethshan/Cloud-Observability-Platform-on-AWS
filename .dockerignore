@@ -1,0 +1,24 @@
+# Git
+.git/
+
+# macOS
+.DS_Store
+**/.DS_Store
+
+# Node.js dependencies
+**/node_modules/
+
+# Next.js build cache (do NOT ignore out/ — needed by Nginx Dockerfile)
+**/.next/
+
+# Environment secrets
+.env
+.env.*
+**/.env
+**/.env.*
+
+# Private keys
+*.pem
+**/*.pem
+*.key
+**/*.key

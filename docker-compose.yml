@@ -64,6 +64,7 @@ services:
     # Mount Loki configuration
     volumes:
       - ./loki/loki-config.yml:/etc/loki/loki-config.yml:ro
+      - loki-data:/loki
 
     # Restart automatically
     restart: unless-stopped
@@ -109,4 +110,5 @@ services:
 # Define persistent Docker volumes
 volumes:
   grafana-data:
+  loki-data:
 
