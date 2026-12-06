@@ -13,9 +13,9 @@ services:
       context: .
       dockerfile: nginx/Dockerfile
 
-    # Map Mac port 8080 to container port 80
+    # Map Mac port 80 to container port 80
     ports:
-      - "8080:80"
+      - "80:80"
 
     # Restart container automatically if it stops unexpectedly
     restart: unless-stopped
